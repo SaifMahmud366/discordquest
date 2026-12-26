@@ -205,7 +205,10 @@ pub fn auto_update() {
             false,
         );
         print_color(
-            &format!("[UPDATE] Download manually: {}/releases/latest", config::AppConfig::repo_url()),
+            &format!(
+                "[UPDATE] Download manually: {}/releases/latest",
+                config::AppConfig::repo_url()
+            ),
             Colors::GRAY,
             false,
         );

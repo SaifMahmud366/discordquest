@@ -65,7 +65,11 @@ fn run_main_menu() {
         }
 
         print_menu();
-        let choice = prompt_line(&format!("{}Select option{} [1-5]: ", Colors::BOLD, Colors::RESET));
+        let choice = prompt_line(&format!(
+            "{}Select option{} [1-5]: ",
+            Colors::BOLD,
+            Colors::RESET
+        ));
 
         if interrupted.load(Ordering::SeqCst) {
             print_color("\n\n[!] Interrupted by user", Colors::YELLOW, false);

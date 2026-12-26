@@ -42,7 +42,8 @@ impl GameFaker {
     }
 
     pub fn register_parent_dirs(&mut self, path: &Path, limit_dir: &Path) {
-        let limit_resolved = fs::canonicalize(limit_dir).unwrap_or_else(|_| limit_dir.to_path_buf());
+        let limit_resolved =
+            fs::canonicalize(limit_dir).unwrap_or_else(|_| limit_dir.to_path_buf());
         let mut current = path.parent();
 
         while let Some(dir) = current {
@@ -236,7 +237,10 @@ impl GameFaker {
             }
             if !deleted && file_path.exists() {
                 print_color(
-                    &format!("[!] Failed to delete: {} (file is locked)", file_path.display()),
+                    &format!(
+                        "[!] Failed to delete: {} (file is locked)",
+                        file_path.display()
+                    ),
                     Colors::YELLOW,
                     false,
                 );

@@ -37,15 +37,7 @@ pub struct GameRecord {
 }
 
 const SKIP_EXE_PATTERNS: &[&str] = &[
-    "_be.exe",
-    "_eac.exe",
-    "launcher",
-    "unins",
-    "crash",
-    "report",
-    "update",
-    "setup",
-    "install",
+    "_be.exe", "_eac.exe", "launcher", "unins", "crash", "report", "update", "setup", "install",
 ];
 
 pub struct DiscordGamesDB {
@@ -108,7 +100,11 @@ impl DiscordGamesDB {
                 true
             }
             Err(e) => {
-                print_color(&format!("[!] Discord API error: {e}"), Colors::YELLOW, false);
+                print_color(
+                    &format!("[!] Discord API error: {e}"),
+                    Colors::YELLOW,
+                    false,
+                );
                 false
             }
         }
@@ -228,7 +224,11 @@ fn pick_discord_game<'a>(db: &'a DiscordGamesDB, query: &str) -> Option<&'a Game
     loading_animation(&format!("Searching for '{query}'"), 0.8);
     let matches = db.search_games(query);
     if matches.is_empty() {
-        print_color(&format!("\n[ERROR] No games found for '{query}'"), Colors::RED, false);
+        print_color(
+            &format!("\n[ERROR] No games found for '{query}'"),
+            Colors::RED,
+            false,
+        );
         print_color(
             "[!] Try a different search term or abbreviation",
             Colors::YELLOW,
@@ -310,7 +310,11 @@ fn resolve_discord_exe(db: &DiscordGamesDB, game: &GameRecord) -> Option<String>
     );
 
     if ask_confirm("Enter executable name manually?") {
-        let exe_name = prompt_line(&format!("{}Executable name:{} ", Colors::BOLD, Colors::RESET));
+        let exe_name = prompt_line(&format!(
+            "{}Executable name:{} ",
+            Colors::BOLD,
+            Colors::RESET
+        ));
         if exe_name.is_empty() {
             print_color("\n[!] Operation cancelled", Colors::YELLOW, false);
             thread::sleep(Duration::from_secs_f64(config::SLEEP_SHORT_SECS));
@@ -340,7 +344,11 @@ pub fn database_mode(db: &DiscordGamesDB, faker: &mut GameFaker) {
     );
     println!();
 
-    let query = prompt_line(&format!("{}Search{} (or 'back'): ", Colors::BOLD, Colors::RESET));
+    let query = prompt_line(&format!(
+        "{}Search{} (or 'back'): ",
+        Colors::BOLD,
+        Colors::RESET
+    ));
     if matches!(query.to_lowercase().as_str(), "back" | "b" | "") {
         return;
     }
@@ -377,7 +385,12 @@ pub fn database_mode(db: &DiscordGamesDB, faker: &mut GameFaker) {
         Colors::RESET
     );
     if all_exes.len() > 1 {
-        let others: Vec<&str> = all_exes.iter().skip(1).take(2).map(String::as_str).collect();
+        let others: Vec<&str> = all_exes
+            .iter()
+            .skip(1)
+            .take(2)
+            .map(String::as_str)
+            .collect();
         println!(
             "  {}Other executables: {}{}",
             Colors::GRAY,

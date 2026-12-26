@@ -80,15 +80,16 @@ pub struct SettingsFile {
     #[serde(rename = "FAKE_EXE_DIR", default)]
     pub fake_exe_dir: Option<String>,
 
-    #[serde(rename = "STEAM_MANIFEST_PATH", skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "STEAM_MANIFEST_PATH",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub steam_manifest_path: Option<String>,
 }
 
 impl Default for SettingsFile {
     fn default() -> Self {
-        let desktop_str = default_desktop_dir()
-            .to_string_lossy()
-            .replace('\\', "/");
+        let desktop_str = default_desktop_dir().to_string_lossy().replace('\\', "/");
         Self {
             chosen_folder: Some(desktop_str),
             auto_delete: Some(false),

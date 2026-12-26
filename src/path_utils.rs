@@ -5,9 +5,8 @@ use regex::Regex;
 
 /// Illegal characters for Windows paths:
 /// `< > : " / \ | ? *`, ASCII control characters (0–31), and `™ ® © ℠ ℗`.
-static ILLEGAL_CHARS_RE: Lazy<Regex> = Lazy::new(|| {
-    Regex::new(r#"[\x00-\x1f<>:"/\\|?*™®©℠℗]"#).expect("valid illegal chars regex")
-});
+static ILLEGAL_CHARS_RE: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r#"[\x00-\x1f<>:"/\\|?*™®©℠℗]"#).expect("valid illegal chars regex"));
 
 static TRAILING_DOTS_SPACES_RE: Lazy<Regex> =
     Lazy::new(|| Regex::new(r"[\s.]+$").expect("valid trailing dots/spaces regex"));

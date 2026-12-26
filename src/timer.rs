@@ -19,8 +19,14 @@ pub fn run_timer(minutes: u64) {
     let mut remaining = minutes.saturating_mul(60);
     let mut stdout = io::stdout();
 
-    println!("{}=== DiscordQuest Timer ==={}", Colors::CYAN, Colors::RESET);
-    println!("Running for {minutes:02}:00... (keep this process alive until the quest completes)\n");
+    println!(
+        "{}=== DiscordQuest Timer ==={}",
+        Colors::CYAN,
+        Colors::RESET
+    );
+    println!(
+        "Running for {minutes:02}:00... (keep this process alive until the quest completes)\n"
+    );
 
     loop {
         let m = remaining / 60;
@@ -35,11 +41,7 @@ pub fn run_timer(minutes: u64) {
         thread::sleep(Duration::from_secs(1));
     }
 
-    println!(
-        "\r  {}00:00  [Complete]{}   ",
-        Colors::RED,
-        Colors::RESET
-    );
+    println!("\r  {}00:00  [Complete]{}   ", Colors::RED, Colors::RESET);
 
     if config::get().auto_delete {
         trigger_self_destruction();
