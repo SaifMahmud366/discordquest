@@ -1,4 +1,6 @@
-/target
+target/
+dist/
+portable_pkg/
 Cargo.lock
 settings.json
 *.old
