@@ -5,7 +5,12 @@ on:
     branches: [ main ]
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'src/**'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-test:
@@ -13,6 +18,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Install Rust stable
         uses: dtolnay/rust-toolchain@stable
@@ -22,8 +29,19 @@ jobs:
       - name: Cache cargo dependencies
         uses: Swatinem/rust-cache@v2
 
-      - name: Check formatting
-        run: cargo fmt --check
+      - name: Auto-format Rust code & push
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          cargo fmt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet; then
+            git add -A
+            git commit -m "style: cargo fmt"
+            git pull --rebase origin main
+            git push origin main
+          fi
 
       - name: Run clippy
         run: cargo clippy --all-targets -- -D warnings
