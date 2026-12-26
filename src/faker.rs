@@ -112,7 +112,7 @@ impl GameFaker {
             .join(&config::get().fake_exe_dir)
             .join(&clean_name);
 
-        let display_file = clean_name.split('/').last().unwrap_or(&clean_name);
+        let display_file = clean_name.split('/').next_back().unwrap_or(&clean_name);
         loading_animation(&format!("Creating {display_file}"), 0.8);
 
         match self.copy_exe_to(&target_path) {

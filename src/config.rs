@@ -275,7 +275,7 @@ mod tests {
             fake_exe_dir: Some("..\\Win64".to_string()),
             steam_manifest_path: None,
         });
-        assert_eq!(cfg.auto_delete, false);
+        assert!(!cfg.auto_delete);
         assert_eq!(cfg.timer_minutes, 15);
         assert_eq!(cfg.fake_exe_dir, "Win64");
     }

@@ -110,7 +110,7 @@ pub fn resolve_executable(appid: u64, installdir: &str, launch: &SteamLaunchMap)
     }
 
     let exe = pick_windows_exe(launch).unwrap_or_else(|| {
-        let last = installdir.split('/').last().unwrap_or(installdir);
+        let last = installdir.split('/').next_back().unwrap_or(installdir);
         format!("{last}.exe")
     });
     sanitize_relative_path(&exe, "")
@@ -590,7 +590,7 @@ pub fn steam_quest_mode(faker: &mut GameFaker) {
     let exe_label = info
         .executable
         .split('/')
-        .last()
+        .next_back()
         .unwrap_or(&info.executable);
     loading_animation(&format!("Creating {exe_label}"), 0.8);
 
