@@ -126,8 +126,12 @@ pub fn prompt_line(prompt: &str) -> String {
 
 /// Ask a Y/n confirmation question. Returns `true` if the user confirms (empty, `y`, or `yes`).
 pub fn ask_confirm(prompt: &str) -> bool {
-    let ans = prompt_line(&format!("\n{}{prompt}{} [Y/n]: ", Colors::BOLD, Colors::RESET))
-        .to_lowercase();
+    let ans = prompt_line(&format!(
+        "\n{}{prompt}{} [Y/n]: ",
+        Colors::BOLD,
+        Colors::RESET
+    ))
+    .to_lowercase();
     matches!(ans.as_str(), "" | "y" | "yes")
 }
 

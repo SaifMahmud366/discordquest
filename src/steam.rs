@@ -123,7 +123,11 @@ pub fn fetch_steam_app_info(appid: u64) -> Option<SteamAppInfo> {
     let data: Value = match fetch_json(&url, &[], &[], None) {
         Ok(v) => v,
         Err(e) => {
-            print_color(&format!("[!] SteamCMD API error: {e}"), Colors::YELLOW, false);
+            print_color(
+                &format!("[!] SteamCMD API error: {e}"),
+                Colors::YELLOW,
+                false,
+            );
             return None;
         }
     };
@@ -202,7 +206,11 @@ pub fn search_steam_games(query: &str) -> Vec<SteamStoreItem> {
     {
         Ok(resp) => resp.items,
         Err(e) => {
-            print_color(&format!("[!] Steam search error: {e}"), Colors::YELLOW, false);
+            print_color(
+                &format!("[!] Steam search error: {e}"),
+                Colors::YELLOW,
+                false,
+            );
             Vec::new()
         }
     }
@@ -498,7 +506,12 @@ pub fn steam_quest_mode(faker: &mut GameFaker) {
     let mut info = fetch_steam_app_info(appid).unwrap_or_else(|| prompt_app_info_manually(appid));
 
     println!("\n{}Detected info:{}", Colors::BOLD, Colors::RESET);
-    println!("  Name:        {}{}{}", Colors::CYAN, info.name, Colors::RESET);
+    println!(
+        "  Name:        {}{}{}",
+        Colors::CYAN,
+        info.name,
+        Colors::RESET
+    );
     println!(
         "  Install dir: {}{}{}",
         Colors::CYAN,
@@ -522,7 +535,10 @@ pub fn steam_quest_mode(faker: &mut GameFaker) {
     }
     info.installdir = sanitize_path_segment(&info.installdir, "");
 
-    let mut fake_exe_path = steam_path.join("steamapps").join("common").join(&info.installdir);
+    let mut fake_exe_path = steam_path
+        .join("steamapps")
+        .join("common")
+        .join(&info.installdir);
     for seg in info.executable.split('/') {
         if !seg.is_empty() {
             fake_exe_path.push(seg);
@@ -571,7 +587,11 @@ pub fn steam_quest_mode(faker: &mut GameFaker) {
 
     faker.register_created_file(acf.clone());
 
-    let exe_label = info.executable.split('/').last().unwrap_or(&info.executable);
+    let exe_label = info
+        .executable
+        .split('/')
+        .last()
+        .unwrap_or(&info.executable);
     loading_animation(&format!("Creating {exe_label}"), 0.8);
 
     config::set_active_steam_manifest(Some(acf));
@@ -640,7 +660,10 @@ mod tests {
                 oslist: "windows".into(),
             },
         );
-        assert_eq!(resolve_executable(123, "MyGame", &map), "Bin/Win64/Game.exe");
+        assert_eq!(
+            resolve_executable(123, "MyGame", &map),
+            "Bin/Win64/Game.exe"
+        );
     }
 
     #[test]
