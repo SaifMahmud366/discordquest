@@ -244,4 +244,3 @@ pub fn show_credits() {
     let mut buf = String::new();
     let _ = io::stdin().read_line(&mut buf);
 }
-```[cite: 1]
