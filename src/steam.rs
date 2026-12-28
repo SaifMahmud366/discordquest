@@ -463,7 +463,7 @@ pub fn steam_quest_mode(faker: &mut GameFaker) {
         false,
     );
     print_color(
-        "[*] Required for games that verify Steam ownership (Marathon, Toxic Commando…)",
+        "[*] Required for games that verify Steam ownership",
         Colors::GRAY,
         false,
     );

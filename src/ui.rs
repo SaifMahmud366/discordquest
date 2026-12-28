@@ -46,7 +46,9 @@ pub fn print_boxed_title(title: &str, width: usize, color: &str) {
         "-".repeat(inner),
         Colors::RESET
     );
-    let avail = width.saturating_sub(title.chars().count() + 4);
+
+    let title_len = title.chars().count().min(inner);
+    let avail = inner.saturating_sub(title_len);
     let pad_left = avail / 2;
     let pad_right = avail - pad_left;
 
@@ -72,8 +74,7 @@ pub fn print_banner() {
  | |  | || |  \___ \| |   | |  | |  _  /| |  | | |  | | |  | |  __|  \___ \   | |   
  | |__| || |_ ____) | |___| |__| | | \ \| |__| | |__| | |__| | |____ ____) |  | |   
  |_____/_____|_____/ \_____\____/|_|  \_\_____/ \___\_\\____/|______|_____/   |_|   
-                                                                                    
-                                                                                                                                                                                                                                                                                                                                                                                
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               
 {reset}
     {gray}Developer: {cyan}{dev}{reset}
     {gray}Version: {white}{ver}{reset}
@@ -156,7 +157,7 @@ pub fn print_menu() {
         green = Colors::GREEN
     );
     println!(
-        "  {}{yellow}3.{} Steam Quest Mode  {yellow}[NEW - for Marathon, Toxic Commando…]{}",
+        "  {}{yellow}3.{} Steam Quest Mode  {yellow}{}",
         Colors::BOLD,
         Colors::RESET,
         Colors::RESET,
@@ -243,3 +244,4 @@ pub fn show_credits() {
     let mut buf = String::new();
     let _ = io::stdin().read_line(&mut buf);
 }
+```[cite: 1]
