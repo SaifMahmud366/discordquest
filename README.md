@@ -192,7 +192,7 @@ discordquest/
 
 - **Rust port:** [Saif Mahmud](https://github.com/SaifMahmud366)
 - **Origin:** [orbshacker](https://github.com/strykey/orbshacker)
-- **Database sources:** [Discord Official API](https://discord.com/developers/docs/intro); [GitHub archive by Cynosphere](https://github.com/Cynosphere/Discord-Quest- datasets)
+- **Database sources:** [Discord Official API](https://discord.com/developers/docs/intro); [GitHub archive by Cynosphere](https://github.com/Cynosphere)
 - **Steam data:** [SteamCMD public API](https://developer.valvesoftware.com/wiki/SteamCMD); [Steam Store search API](https://store.steampowered.com/api/)
 
 ## 📄 License
