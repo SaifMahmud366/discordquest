@@ -188,6 +188,13 @@ discordquest/
 >
 > **Use at your own risk.**
 
+## 🙌 Credits
+
+- **Rust port:** [Saif Mahmud](https://github.com/SaifMahmud366)
+- **Origin:** [orbshacker](https://github.com/strykey/orbshacker)
+- **Database sources:** [Discord Official API](https://discord.com/developers/docs/intro); [GitHub archive by Cynosphere](https://github.com/Cynosphere/Discord-Quest- datasets)
+- **Steam data:** [SteamCMD public API](https://developer.valvesoftware.com/wiki/SteamCMD); [Steam Store search API](https://store.steampowered.com/api/)
+
 ## 📄 License
 
 This project is licensed under the **GNU General Public License v3.0** — see the [LICENSE.txt](LICENSE.txt) file for details.
